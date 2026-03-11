@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Instagram Profiles</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+     <h1>All Accounts</h1>
+     <% for(inst of insts){ %>
+          <div class="user">
+        <h4 class="uId" id="id">userID : <%=inst.id%></h4>
+             <h3 class="Uname">Username : <%=inst.username%></h3> 
+             <h3 class="Uemail">Email : <%=inst.email%></h3>
+   
+             <% if(inst.posts.length > 0){ %>
+
+   <% for(let p of inst.posts){ %>
+      <img src="<%=p%>" width="400px" height="250px">
+   <% } %>
+
+   <% } else { %>
+
+    <p>No Post is Available</p>
+
+     <% } %> 
+                <br>
+              <a href="http://localhost:8080/insts/<%=inst.id%>">See account in Details</a>
+              <br>
+              <a href="http://localhost:8080/insts/<%=inst.id%>/edit">Update Account</a>
+              <br>
+                <form action="/insts/<%=inst.id%>?_method=DELETE" method="post">
+                <button>Delete Account</button>
+              </form>
+     </div>
+             <% } %>    
+           <br>
+             <a class="user" href="http://localhost:8080/insts/Add">Add new Account</a>
+
+</body>
+</html>

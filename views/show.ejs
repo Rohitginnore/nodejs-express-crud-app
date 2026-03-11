@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>See Accounts</title>
+        <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+     <div class="user">
+        <h4 class="uId" id="id">userID : <%=inst.id%></h4>
+             <h3 class="Uname">Username : <%=inst.username%></h3> 
+             <h3 class="Uemail">Email : <%=inst.email%></h3> 
+                 
+             <% if(inst.posts.length>0){ %>
+                 <div class="posts">
+                    <% inst.posts.forEach((p,i)=>{ %>
+                         <div class="post">
+                          <img src="<%=p%>" width="200">
+                          <form action="/insts/<%=inst.id%>/post/<%=i%>?_method=DELETE" method="post">
+                            <button>Delete Post</button>
+                            </div>
+                         </form>
+                     <% }) %>
+                     </div>
+                    <% }else{ %>
+                         <p>No Post is Available</p>
+                         <% }%>
+
+               <br>
+                 <a href="http://localhost:8080/insts/<%=inst.id%>/addpost">Add-Post</a>
+                 <br>
+               <a href="http://localhost:8080/insts">Back-to-Home-page</a>
+     </div>     
+</body>
+</html>

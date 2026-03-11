@@ -1,0 +1,43 @@
+.user{
+     background-color: chocolate;
+   font-family: cursive;
+     font-weight: 800;
+     font-style: italic;
+     color: white;
+}
+#id{
+    font-weight: bold;
+    font-style: oblique;
+    color: beige;
+}
+
+h1{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: rgb(250, 227, 191);
+      font-style: italic;
+      text-decoration: underline double;
+}
+
+a{
+      text-decoration: none;
+      color: black;
+}
+
+  button{
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: brown;
+      color: aliceblue;
+      font-family: cursive;
+      font-weight: bolder;
+    
+    }
+    .posts{
+        display: flex;
+         gap: 20px;
+         flex-wrap: wrap;
+    }
+    .post{
+        text-align: center;
+    }
+     
